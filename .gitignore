@@ -1,0 +1,17 @@
+# Виртуальная среда и кеши Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Конфигурация редактора и системы
+.vscode/
+.idea/
+.DS_Store
+
+# Личные результаты запусков
+/data/stats.json
+/reports/
