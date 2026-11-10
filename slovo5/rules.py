@@ -10,6 +10,8 @@ GRAY = 0
 YELLOW = 1
 GREEN = 2
 
+Pattern = tuple[int, ...]
+
 
 class InvalidGuessError(SlovoError):
     """Ошибка некоректное слово"""
@@ -19,19 +21,19 @@ class InvalidPatternError(SlovoError):
     """Ошибка некоректная подсказка"""
 
 
-def parse_pattern(text: str) -> tuple[int, ...]:
+def parse_pattern(text: str) -> Pattern:
     """Перевод строки в патерн"""
     if not isinstance(text, str) or not re.fullmatch(rf"[012]{{{WORD_LENGTH}}}", text):
         raise InvalidPatternError(f"Нужно ровно {WORD_LENGTH} цифр из 0,1,2")
     return tuple(int(c) for c in text)
 
 
-def pattern_to_str(pattern: tuple[int, ...]) -> str:
+def pattern_to_str(pattern: Pattern) -> str:
     """Перевод патерна в строку"""
     return "".join(str(clr) for clr in pattern)
 
 
-def is_solved(pattern: tuple[int, ...]) -> bool:
+def is_solved(pattern: Pattern) -> bool:
     """Проверка решено ли все"""
     return pattern.count(GREEN) == WORD_LENGTH
 
