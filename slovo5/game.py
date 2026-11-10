@@ -48,7 +48,7 @@ class Game:
         if not self.history:
             return False
 
-        last_pattern = self.history[1][-1]
+        last_pattern = self.history[-1][1]
         return is_solved(last_pattern)
 
     @property
