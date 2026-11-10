@@ -14,17 +14,12 @@ from .rules import (
     YELLOW,
     InvalidGuessError,
     InvalidPatternError,
+    Pattern,
     is_solved,
     parse_pattern,
     score_guess,
 )
-
-try:
-    from .solver import NoCandidatesError
-except (ImportError, AttributeError):
-    class NoCandidatesError(SlovoError):
-        """Исключение при отсутствии подходящих кандидатов."""
-
+from .solver import NoCandidatesError
 
 KEYBOARD_ROWS = ("йцукенгшщзхъ", "фывапролджэ", "ячсмитьбю")
 
@@ -47,7 +42,7 @@ class DisplayError(SlovoError):
 
 def colorize(
     word: str,
-    pattern: tuple[int, ...],
+    pattern: Pattern,
     use_color: bool = True,
 ) -> str:
     """Форматирует слово в цветную строку по заданной подсказке.

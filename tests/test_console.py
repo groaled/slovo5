@@ -4,7 +4,6 @@ import pytest
 
 from slovo5.console import (
     DisplayError,
-    NoCandidatesError,
     assist_loop,
     colorize,
     play_loop,
@@ -13,6 +12,7 @@ from slovo5.console import (
     watch_loop,
 )
 from slovo5.rules import InvalidGuessError, score_guess
+from slovo5.solver import NoCandidatesError
 
 
 class FakeGame:

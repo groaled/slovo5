@@ -7,6 +7,8 @@ import sys
 
 import colorama
 
+from .benchmark import export_csv, format_table, run_benchmark
+from .charts import plot_attempts
 from .console import assist_loop, play_loop, watch_loop
 from .dictionary import (
     daily_secret,
@@ -16,32 +18,10 @@ from .dictionary import (
     prepare_dictionary,
 )
 from .exceptions import SlovoError
+from .game import Game
 from .rules import MAX_ATTEMPTS, InvalidGuessError
-
-try:
-    from .game import Game
-except (ImportError, AttributeError):
-    from .stubs import Game
-
-try:
-    from .stats import load_stats, record_game, save_stats, summarize
-except (ImportError, AttributeError):
-    from .stubs import load_stats, record_game, save_stats, summarize
-
-try:
-    from .solver import STRATEGIES, Solver
-except (ImportError, AttributeError):
-    from .stubs import STRATEGIES, Solver
-
-try:
-    from .benchmark import export_csv, format_table, run_benchmark
-except (ImportError, AttributeError):
-    from .stubs import export_csv, format_table, run_benchmark
-
-try:
-    from .charts import plot_attempts
-except (ImportError, AttributeError):
-    from .stubs import plot_attempts
+from .solver import STRATEGIES, Solver
+from .stats import load_stats, record_game, save_stats, summarize
 
 
 def _choose_secret(
