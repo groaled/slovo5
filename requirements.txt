@@ -1,4 +1,4 @@
-colorama>=0.4.6
+textual>=8.2
 matplotlib>=3.7
 pytest>=7.0
 Sphinx>=7.0
