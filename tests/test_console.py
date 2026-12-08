@@ -117,7 +117,7 @@ def test_play_invalid_words_do_not_count():
         assert app.query_one("#message").has_class("error")
         await pilot.press("backspace", "backspace", "backspace")
         await pilot.press(*"ветер", "enter")
-        assert "нет в словре" in message(app)
+        assert "нет в словаре" in message(app)
         assert game.attempts_left == 6
         await pilot.press("escape")
 

@@ -1,9 +1,11 @@
 import argparse
+from datetime import date
+import json
 from pathlib import Path
 
 import pytest
 
-from slovo5 import cli, console, stats
+from slovo5 import cli, console
 from slovo5.exceptions import SlovoError
 
 WORDS = ["книга", "кабак", "крупа", "сосна", "маска", "банан"]
@@ -88,47 +90,54 @@ def test_prepare_command_missing_file(tmp_path, capsys):
 
 def test_play_command_records_stats(words_file, tmp_path, monkeypatch,
                                     capsys):
-    saved = {}
+    run_app = console.PlayApp.run
 
-    def fake_run_play(game, use_color):
-        game.guess("кабак")
-        game.guess("книга")
-        return True
+    async def play_two_turns(pilot):
+        await pilot.press(*"кабак", "enter", *"книга", "enter", "enter")
 
-    monkeypatch.setattr(console, "run_play", fake_run_play)
-    monkeypatch.setattr(stats, "load_stats", lambda path: {"games": []},
-                        raising=False)
-    monkeypatch.setattr(stats, "record_game",
-                        lambda record, *game: record["games"].append(game),
-                        raising=False)
-    monkeypatch.setattr(stats, "save_stats",
-                        lambda record, path: saved.update(record=record,
-                                                          path=path),
-                        raising=False)
-    stats_path = tmp_path / "stats.json"
+    def run_headless(app):
+        return run_app(app, headless=True, auto_pilot=play_two_turns)
 
+    monkeypatch.setattr(console.PlayApp, "run", run_headless)
+    stats_path = tmp_path / "data" / "stats.json"
+    chart = tmp_path / "reports" / "stats.png"
     code = cli.main(["play", "--words", str(words_file), "--secret", "книга",
                      "--stats", str(stats_path)])
 
     assert code == 0
-    assert saved["record"]["games"] == [("книга", True, 2, False)]
-    assert saved["path"] == stats_path
+    assert json.loads(stats_path.read_text(encoding="utf-8")) == {
+        "version": 1,
+        "games": [{
+            "date": date.today().isoformat(),
+            "secret": "книга",
+            "won": True,
+            "attempts": 2,
+            "hard": False,
+        }],
+    }
     assert "отгадано со 2-й попытки" in capsys.readouterr().out
 
+    assert cli.main(["stats", "--stats", str(stats_path),
+                     "--chart", str(chart)]) == 0
+    output = capsys.readouterr().out
+    assert "Сыграно партий: 1" in output
+    assert "Побед: 1 (100%)" in output
+    assert "  2 | # 1" in output
+    assert chart.stat().st_size > 0
 
-def test_play_command_quit_early(words_file, monkeypatch, capsys):
+
+def test_play_command_quit_early(words_file, tmp_path, monkeypatch, capsys):
     calls = []
     monkeypatch.setattr(console, "run_play",
                         lambda game, use_color: calls.append(use_color))
-    monkeypatch.setattr(stats, "save_stats",
-                        lambda record, path: calls.append(path),
-                        raising=False)
+    stats_path = tmp_path / "stats.json"
 
     code = cli.main(["play", "--words", str(words_file), "--no-color",
-                     "--stats", "stats.json"])
+                     "--stats", str(stats_path)])
 
     assert code == 0
     assert calls == [False]
+    assert not stats_path.exists()
     assert "прервана" in capsys.readouterr().out
 
 
@@ -201,33 +210,14 @@ def test_bench_command_bad_games(words_file, capsys):
     assert "Ошибка" in capsys.readouterr().err
 
 
-def test_stats_command(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr(stats, "load_stats", lambda path: {"games": []},
-                        raising=False)
-    monkeypatch.setattr(stats, "summarize", lambda record: SUMMARY,
-                        raising=False)
-    chart = tmp_path / "stats.png"
+def test_stats_command_broken_file(tmp_path, capsys):
+    stats_path = tmp_path / "stats.json"
+    stats_path.write_text("{", encoding="utf-8")
 
-    code = cli.main(["stats", "--stats", str(tmp_path / "stats.json"),
-                     "--chart", str(chart)])
-
-    out = capsys.readouterr().out
-    assert code == 0
-    assert "Сыграно партий: 5" in out
-    assert "Побед: 4 (80%)" in out
-    assert chart.exists()
-
-
-def test_stats_command_broken_file(tmp_path, monkeypatch, capsys):
-    def broken(path):
-        raise SlovoError("файл статистики повреждён")
-
-    monkeypatch.setattr(stats, "load_stats", broken, raising=False)
-
-    code = cli.main(["stats", "--stats", str(tmp_path / "stats.json")])
+    code = cli.main(["stats", "--stats", str(stats_path)])
 
     assert code == 1
-    assert "повреждён" in capsys.readouterr().err
+    assert "Не удалось прочитать файл статистики" in capsys.readouterr().err
 
 
 def test_format_summary():

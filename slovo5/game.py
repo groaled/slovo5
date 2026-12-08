@@ -148,7 +148,7 @@ class Game:
             raise InvalidGuessError(f"Надо вводить {WORD_LENGTH} букв")
 
         if word not in self.words:
-            raise InvalidGuessError("Слова нет в словре")
+            raise InvalidGuessError("Слова нет в словаре")
 
         if self.hard:
             self._guess_hard_mode(word)
