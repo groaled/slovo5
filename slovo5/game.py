@@ -1,4 +1,5 @@
-import re
+"""Игровая партия Wordle: учёт попыток, сложный режим и цвета букв."""
+
 from collections import Counter
 
 from .dictionary import is_valid_word
@@ -16,11 +17,19 @@ from .rules import (
 
 
 class GameOverError(SlovoError):
-    """Ошибка при попытке игры."""
+    """Исключение при попытке сделать ход после окончания партии."""
 
 
 class Game:
-    """Класс одной игры"""
+    """Состояние одной игровой партии Wordle.
+
+    Attributes:
+        secret: Загаданное слово.
+        words: Множество допустимых слов словаря.
+        hard: Включён ли сложный режим.
+        max_attempts: Максимальное число попыток.
+        history: Список пар ``(попытка, подсказка)`` в порядке ходов.
+    """
 
     def __init__(
         self,
@@ -29,12 +38,26 @@ class Game:
         hard: bool = False,
         max_attempts: int = MAX_ATTEMPTS,
     ) -> None:
+        """Создаёт новую партию.
 
+        Args:
+            secret: Загаданное слово (должно входить в словарь).
+            words: Список допустимых слов словаря.
+            hard: Использовать ли сложный режим.
+            max_attempts: Максимальное число попыток (не меньше 1).
+
+        Raises:
+            InvalidGuessError: Если загаданного слова нет в словаре или
+                оно имеет неверный формат.
+            SlovoError: Если ``max_attempts`` меньше 1.
+        """
         if not is_valid_word(secret) or secret not in words:
-            raise InvalidGuessError("Секретного слова нет в списке или оно невалидно")
+            raise InvalidGuessError(
+                "Секретного слова нет в списке или оно невалидно"
+            )
 
         if max_attempts < 1:
-            raise SlovoError("Неверное кол-во попыток")
+            raise SlovoError("Неверное количество попыток")
 
         self.secret = secret
         self.words = set(words)
@@ -44,7 +67,11 @@ class Game:
 
     @property
     def is_won(self) -> bool:
-        """Проверяет, победил ли игрок"""
+        """Проверяет, отгадано ли загаданное слово.
+
+        Returns:
+            True, если последняя попытка полностью совпала с загадкой.
+        """
         if not self.history:
             return False
 
@@ -53,16 +80,32 @@ class Game:
 
     @property
     def is_over(self) -> bool:
-        """Проверяет окончяние игры"""
+        """Проверяет, завершена ли партия победой или исчерпанием попыток.
+
+        Returns:
+            True, если партия окончена, иначе False.
+        """
         return self.is_won or len(self.history) >= self.max_attempts
 
     @property
     def attempts_left(self) -> int:
-        """Возвращает число оставшихся попыток"""
+        """Возвращает число оставшихся попыток.
+
+        Returns:
+            Количество неиспользованных попыток.
+        """
         return self.max_attempts - len(self.history)
 
     def _guess_hard_mode(self, word: str) -> None:
-        """Проверки для сложнго режима"""
+        """Проверяет соблюдение правил сложного режима для новой попытки.
+
+        Args:
+            word: Проверяемое слово-попытка.
+
+        Raises:
+            InvalidGuessError: Если попытка не использует открытые ранее
+                зелёные или жёлтые буквы.
+        """
         for prev_word, pattern in self.history:
             required = Counter()
 
@@ -70,7 +113,9 @@ class Game:
                 letter = prev_word[i]
 
                 if color == GREEN and word[i] != letter:
-                    raise InvalidGuessError(f"Буква {letter} не на своем месте ")
+                    raise InvalidGuessError(
+                        f"Буква {letter} не на своём месте"
+                    )
                 if color in (GREEN, YELLOW):
                     required[letter] += 1
 
@@ -83,7 +128,19 @@ class Game:
                     )
 
     def guess(self, word: str) -> Pattern:
-        """Принимает попытку и возвращает подсказку"""
+        """Принимает очередную попытку игрока и возвращает подсказку.
+
+        Args:
+            word: Слово-попытка из пяти строчных русских букв.
+
+        Returns:
+            Кортеж подсказки (``GRAY``, ``YELLOW``, ``GREEN``).
+
+        Raises:
+            GameOverError: Если партия уже завершена.
+            InvalidGuessError: Если слово неверной длины, отсутствует
+                в словаре или нарушает правила сложного режима.
+        """
         if self.is_over:
             raise GameOverError("Игра завершена")
 
@@ -103,7 +160,11 @@ class Game:
         return pattern
 
     def letter_states(self) -> dict[str, int]:
-        """Возвращает лучшие цвета для букв"""
+        """Возвращает лучший известный цвет для каждой проверенной буквы.
+
+        Returns:
+            Словарь вида ``{буква: максимальный_код_цвета}``.
+        """
         states = {}
 
         for word, pattern in self.history:

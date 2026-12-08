@@ -1,7 +1,10 @@
+"""Хранение и расчёт статистики игрока в формате JSON."""
+
 from collections import Counter
 from datetime import date
 import json
 from pathlib import Path
+
 from .exceptions import SlovoError
 
 STATS_VERSION = 1
@@ -13,6 +16,7 @@ class StatsError(SlovoError):
 
 def _empty_stats() -> dict:
     """Возвращает структуру пустой статистики.
+
     Returns:
         Словарь с версией формата и пустым списком партий.
     """
@@ -21,10 +25,13 @@ def _empty_stats() -> dict:
 
 def _validate_stats(data: object) -> list[dict]:
     """Проверяет структуру словаря статистики и возвращает список партий.
+
     Args:
         data: Загруженные или переданные данные статистики.
+
     Returns:
         Список словарей с записями о партиях.
+
     Raises:
         StatsError: Если структура данных не соответствует формату.
     """
@@ -32,18 +39,26 @@ def _validate_stats(data: object) -> list[dict]:
         raise StatsError("Некорректная структура файла статистики")
     games = data["games"]
     for game in games:
-        if not isinstance(game, dict) or "won" not in game or "attempts" not in game:
+        if (
+            not isinstance(game, dict)
+            or "won" not in game
+            or "attempts" not in game
+        ):
             raise StatsError("Повреждена запись о партии в файле статистики")
     return games
 
 
 def load_stats(path: Path) -> dict:
     """Загружает статистику игрока из JSON-файла.
+
     Если файл ещё не существует, возвращает пустую статистику.
+
     Args:
         path: Путь к JSON-файлу статистики.
+
     Returns:
         Словарь статистики вида ``{"version": 1, "games": [...]}``.
+
     Raises:
         StatsError: Если файл повреждён, имеет неверную структуру
             или его нельзя прочитать.
@@ -55,17 +70,22 @@ def load_stats(path: Path) -> dict:
     except FileNotFoundError:
         return _empty_stats()
     except (OSError, UnicodeError, json.JSONDecodeError) as err:
-        raise StatsError(f"Не удалось прочитать файл статистики {target}") from err
+        raise StatsError(
+            f"Не удалось прочитать файл статистики {target}"
+        ) from err
     _validate_stats(data)
     return data
 
 
 def save_stats(stats: dict, path: Path) -> None:
     """Сохраняет статистику игрока в JSON-файл.
+
     При необходимости создаёт родительские папки.
+
     Args:
         stats: Словарь статистики игрока.
         path: Путь для сохранения JSON-файла.
+
     Raises:
         StatsError: Если данные некорректны или файл нельзя записать.
     """
@@ -76,7 +96,9 @@ def save_stats(stats: dict, path: Path) -> None:
         with target.open("w", encoding="utf-8") as file:
             json.dump(stats, file, ensure_ascii=False, indent=2)
     except (OSError, TypeError) as err:
-        raise StatsError(f"Не удалось сохранить статистику в файл {target}") from err
+        raise StatsError(
+            f"Не удалось сохранить статистику в файл {target}"
+        ) from err
 
 
 def record_game(
@@ -88,6 +110,7 @@ def record_game(
     day: date | None = None,
 ) -> None:
     """Добавляет результат сыгранной партии в статистику.
+
     Args:
         stats: Словарь статистики игрока (изменяется на месте).
         secret: Загаданное слово партии.
@@ -95,6 +118,7 @@ def record_game(
         attempts: Число сделанных попыток.
         hard: Использовался ли сложный режим.
         day: Дата партии; если не задана, берётся текущая дата.
+
     Raises:
         StatsError: Если структура словаря статистики некорректна.
     """
@@ -114,13 +138,16 @@ def record_game(
 
 def summarize(stats: dict) -> dict:
     """Вычисляет итоговые показатели по списку сыгранных партий.
+
     Args:
         stats: Словарь статистики игрока.
+
     Returns:
         Словарь с ключами ``played`` (сыграно), ``wins`` (побед),
         ``win_rate`` (доля побед от 0.0 до 1.0), ``current_streak``
         (текущая серия побед), ``max_streak`` (лучшая серия побед)
         и ``distribution`` (распределение попыток, ``"X"`` — поражения).
+
     Raises:
         StatsError: Если структура статистики повреждена.
     """
