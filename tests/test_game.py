@@ -1,10 +1,16 @@
+"""Тесты для модуля игровой партии slovo5.game."""
+
 import pytest
 
 from slovo5.game import Game, GameOverError
 from slovo5.rules import InvalidGuessError
 
-
 WORDS = ["книга", "сосна", "маска", "банан"]
+
+
+def test_init_invalid_secret():
+    with pytest.raises(InvalidGuessError):
+        Game("ветер", WORDS)
 
 
 def test_win():
@@ -20,6 +26,15 @@ def test_invalid_guess():
 
     with pytest.raises(InvalidGuessError):
         game.guess("кот")
+
+    assert game.attempts_left == 6
+
+
+def test_guess_not_in_dictionary():
+    game = Game("книга", WORDS)
+
+    with pytest.raises(InvalidGuessError, match="нет в словаре"):
+        game.guess("ветер")
 
     assert game.attempts_left == 6
 
@@ -46,6 +61,16 @@ def test_hard_mode():
         game.guess("маска")
 
     assert len(game.history) == 1
+
+
+def test_hard_mode_valid_guess():
+    game = Game("книга", WORDS + ["кабак", "крупа"], hard=True)
+
+    game.guess("кабак")
+    pattern = game.guess("крупа")
+
+    assert pattern == (2, 0, 0, 0, 2)
+    assert len(game.history) == 2
 
 
 def test_letter_states():
