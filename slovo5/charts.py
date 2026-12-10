@@ -3,18 +3,15 @@
 from pathlib import Path
 
 import matplotlib
-import matplotlib.pyplot as plt
-
-from .exceptions import SlovoError
-from .rules import MAX_ATTEMPTS
 
 matplotlib.use("Agg")
 
+import matplotlib.pyplot as plt  # noqa: E402
+
+from .benchmark import ReportError  # noqa: E402
+from .rules import MAX_ATTEMPTS  # noqa: E402
+
 LABELS = tuple(str(i) for i in range(1, MAX_ATTEMPTS + 1)) + ("X",)
-
-
-class ReportError(SlovoError):
-    """Исключение при ошибке построения или сохранения графика."""
 
 
 def _prepare_shares(

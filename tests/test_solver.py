@@ -44,8 +44,7 @@ def test_solver_init_unknown_strategy():
 
 
 def test_solver_suggest_positive():
-    """Совет входит в число кандидатов; единственный\
- возвращается сам."""
+    """Совет входит в число кандидатов; единственный возвращается сам."""
     for strategy in ("random", "freq", "smart"):
         solver = Solver(SMALL_WORDS, strategy=strategy, seed=42)
         suggestion = solver.suggest()
@@ -56,8 +55,7 @@ def test_solver_suggest_positive():
 
 
 def test_solver_update_positive():
-    """После update список кандидатов сокращается,\
- загаданное слово остаётся."""
+    """После update список кандидатов сокращается, слово остаётся."""
     solver = Solver(SMALL_WORDS, strategy="smart")
     initial_count = len(solver.candidates)
     solver.update("кабак", (2, 1, 0, 0, 0))
@@ -66,8 +64,7 @@ def test_solver_update_positive():
 
 
 def test_solver_update_contradiction_raises_and_preserves():
-    """При противоречивой подсказке ошибка,\
- список не меняется."""
+    """При противоречивой подсказке возникает ошибка, список не меняется."""
     solver = Solver(SMALL_WORDS, strategy="smart")
     solver.update("кабак", (2, 1, 0, 0, 0))
     before = list(solver.candidates)
@@ -79,8 +76,7 @@ def test_solver_update_contradiction_raises_and_preserves():
 
 
 def test_frequency_score_positive():
-    """Слово с разными частыми буквами набирает\
- больше слова с повторами."""
+    """Слово с разными частыми буквами набирает больше слова с повторами."""
     words = ["кабан", "кабак", "книга", "кошка"]
     freq = letter_frequencies(words)
     assert frequency_score("книга", freq) > frequency_score("кабак", freq)
@@ -99,8 +95,8 @@ def test_expected_remaining_positive():
     # Для 'книга' против ['книга', 'кабак', 'кабан', 'сосна']:
     # 'книга' -> (2, 2, 2, 2, 2) (1 слово)
     # 'кабак' -> (2, 0, 0, 0, 1) (1 слово)
-    # 'кабан' -> (2, 0, 0, 0, 2) (1 слово)
-    # 'сосна' -> (0, 0, 0, 0, 2) (1 слово)
+    # 'кабан' -> (2, 1, 0, 0, 1) (1 слово)
+    # 'сосна' -> (0, 1, 0, 0, 2) (1 слово)
     # Все 4 группы по 1 слову: (1^2 + 1^2 + 1^2 + 1^2) / 4 = 1.0
     assert expected_remaining("книга", words) == pytest.approx(1.0)
 
