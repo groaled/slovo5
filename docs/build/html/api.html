@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Документация модулей &#8212; Слово5  documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Документация проекта «Слово5»" href="index.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-slovo5.exceptions">
+<span id="id1"></span><h1>Документация модулей<a class="headerlink" href="#module-slovo5.exceptions" title="Link to this heading">¶</a></h1>
+<p>Общие исключения проекта «Слово5».</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="slovo5.exceptions.SlovoError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.exceptions.</span></span><span class="sig-name descname"><span class="pre">SlovoError</span></span><a class="headerlink" href="#slovo5.exceptions.SlovoError" title="Link to this definition">¶</a></dt>
+<dd><p>Базовое исключение для всех ошибок проекта.</p>
+</dd></dl>
+
+<p id="module-slovo5.dictionary">Работа со словарём: подготовка, загрузка и выбор загаданного слова.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="slovo5.dictionary.DictionaryError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.dictionary.</span></span><span class="sig-name descname"><span class="pre">DictionaryError</span></span><a class="headerlink" href="#slovo5.dictionary.DictionaryError" title="Link to this definition">¶</a></dt>
+<dd><p>Исключение при ошибках чтения, записи или проверки словаря.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.dictionary.daily_secret">
+<span class="sig-prename descclassname"><span class="pre">slovo5.dictionary.</span></span><span class="sig-name descname"><span class="pre">daily_secret</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">words</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">day</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">date</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#slovo5.dictionary.daily_secret" title="Link to this definition">¶</a></dt>
+<dd><p>Выбирает «слово дня», одинаковое для всех игроков в указанную дату.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>words</strong> – Список слов словаря.</p></li>
+<li><p><strong>day</strong> – Календарная дата.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Загаданное слово для указанного дня.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#slovo5.dictionary.DictionaryError" title="slovo5.dictionary.DictionaryError"><strong>DictionaryError</strong></a> – Если передан пустой словарь.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.dictionary.is_valid_word">
+<span class="sig-prename descclassname"><span class="pre">slovo5.dictionary.</span></span><span class="sig-name descname"><span class="pre">is_valid_word</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">word</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#slovo5.dictionary.is_valid_word" title="Link to this definition">¶</a></dt>
+<dd><p>Проверяет, состоит ли слово ровно из пяти строчных русских букв.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>word</strong> – Нормализованное слово для проверки.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True, если слово подходит для словаря, иначе False.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.dictionary.load_words">
+<span class="sig-prename descclassname"><span class="pre">slovo5.dictionary.</span></span><span class="sig-name descname"><span class="pre">load_words</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#slovo5.dictionary.load_words" title="Link to this definition">¶</a></dt>
+<dd><p>Загружает словарь из текстового файла, очищая и удаляя повторы.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> – Путь к текстовому файлу словаря в кодировке UTF-8.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Отсортированный список уникальных слов из пяти русских букв.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#slovo5.dictionary.DictionaryError" title="slovo5.dictionary.DictionaryError"><strong>DictionaryError</strong></a> – Если файл нельзя прочитать или в нём нет
+    ни одного подходящего слова.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.dictionary.normalize_word">
+<span class="sig-prename descclassname"><span class="pre">slovo5.dictionary.</span></span><span class="sig-name descname"><span class="pre">normalize_word</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">word</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#slovo5.dictionary.normalize_word" title="Link to this definition">¶</a></dt>
+<dd><p>Приводит слово к единому формату: убирает пробелы, нижний регистр, ё-&gt;е.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>word</strong> – Исходная строка со словом.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Нормализованное слово.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.dictionary.pick_secret">
+<span class="sig-prename descclassname"><span class="pre">slovo5.dictionary.</span></span><span class="sig-name descname"><span class="pre">pick_secret</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">words</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#slovo5.dictionary.pick_secret" title="Link to this definition">¶</a></dt>
+<dd><p>Выбирает случайное загаданное слово из словаря.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>words</strong> – Список слов словаря.</p></li>
+<li><p><strong>seed</strong> – Зерно генератора случайных чисел для воспроизводимости.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Выбранное слово из словаря.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#slovo5.dictionary.DictionaryError" title="slovo5.dictionary.DictionaryError"><strong>DictionaryError</strong></a> – Если передан пустой словарь.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.dictionary.prepare_dictionary">
+<span class="sig-prename descclassname"><span class="pre">slovo5.dictionary.</span></span><span class="sig-name descname"><span class="pre">prepare_dictionary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#slovo5.dictionary.prepare_dictionary" title="Link to this definition">¶</a></dt>
+<dd><p>Отбирает подходящие слова из исходного файла и сохраняет чистый словарь.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>raw_path</strong> – Путь к исходному списку слов (TXT, UTF-8).</p></li>
+<li><p><strong>out_path</strong> – Путь для сохранения очищенного словаря.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Количество сохранённых уникальных слов.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#slovo5.dictionary.DictionaryError" title="slovo5.dictionary.DictionaryError"><strong>DictionaryError</strong></a> – Если исходный файл нельзя прочитать, в нём нет
+    подходящих слов или не удалось записать итоговый файл.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-slovo5.rules">Правила игры Wordle: константы, подсчёт и разбор подсказок.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="slovo5.rules.InvalidGuessError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.rules.</span></span><span class="sig-name descname"><span class="pre">InvalidGuessError</span></span><a class="headerlink" href="#slovo5.rules.InvalidGuessError" title="Link to this definition">¶</a></dt>
+<dd><p>Исключение при некорректной попытке игрока.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="slovo5.rules.InvalidPatternError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.rules.</span></span><span class="sig-name descname"><span class="pre">InvalidPatternError</span></span><a class="headerlink" href="#slovo5.rules.InvalidPatternError" title="Link to this definition">¶</a></dt>
+<dd><p>Исключение при некорректной строке подсказки.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.rules.is_solved">
+<span class="sig-prename descclassname"><span class="pre">slovo5.rules.</span></span><span class="sig-name descname"><span class="pre">is_solved</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#slovo5.rules.is_solved" title="Link to this definition">¶</a></dt>
+<dd><p>Проверяет, означает ли подсказка полное отгадывание слова.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pattern</strong> – Кортеж подсказки.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True, если все позиции зелёные, иначе False.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.rules.parse_pattern">
+<span class="sig-prename descclassname"><span class="pre">slovo5.rules.</span></span><span class="sig-name descname"><span class="pre">parse_pattern</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#slovo5.rules.parse_pattern" title="Link to this definition">¶</a></dt>
+<dd><p>Преобразует строку из цифр 0, 1, 2 в кортеж подсказки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> – Строка длиной <code class="docutils literal notranslate"><span class="pre">WORD_LENGTH</span></code> из символов <code class="docutils literal notranslate"><span class="pre">&quot;0&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;1&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;2&quot;</span></code> (например, <code class="docutils literal notranslate"><span class="pre">&quot;20100&quot;</span></code>).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Кортеж целых чисел (<code class="docutils literal notranslate"><span class="pre">GRAY</span></code>, <code class="docutils literal notranslate"><span class="pre">YELLOW</span></code>, <code class="docutils literal notranslate"><span class="pre">GREEN</span></code>).</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#slovo5.rules.InvalidPatternError" title="slovo5.rules.InvalidPatternError"><strong>InvalidPatternError</strong></a> – Если строка не состоит ровно из пяти цифр
+    0, 1 или 2.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.rules.pattern_to_str">
+<span class="sig-prename descclassname"><span class="pre">slovo5.rules.</span></span><span class="sig-name descname"><span class="pre">pattern_to_str</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#slovo5.rules.pattern_to_str" title="Link to this definition">¶</a></dt>
+<dd><p>Преобразует кортеж подсказки в строку из цифр.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pattern</strong> – Кортеж кодов цветов (<code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строковое представление подсказки, например <code class="docutils literal notranslate"><span class="pre">&quot;20100&quot;</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.rules.score_guess">
+<span class="sig-prename descclassname"><span class="pre">slovo5.rules.</span></span><span class="sig-name descname"><span class="pre">score_guess</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">guess</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secret</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#slovo5.rules.score_guess" title="Link to this definition">¶</a></dt>
+<dd><p>Сравнивает попытку с загаданным словом по правилам Wordle.</p>
+<p>Подсчёт выполняется в два прохода с учётом повторяющихся букв:
+сначала отмечаются зелёные совпадения, затем жёлтые по счётчику
+оставшихся букв загаданного слова.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>guess</strong> – Нормализованное слово-попытка из пяти русских букв.</p></li>
+<li><p><strong>secret</strong> – Нормализованное загаданное слово из пяти русских букв.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Кортеж из пяти чисел (<code class="docutils literal notranslate"><span class="pre">GRAY</span></code>, <code class="docutils literal notranslate"><span class="pre">YELLOW</span></code>, <code class="docutils literal notranslate"><span class="pre">GREEN</span></code>).</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#slovo5.rules.InvalidGuessError" title="slovo5.rules.InvalidGuessError"><strong>InvalidGuessError</strong></a> – Если хотя бы одно из слов не является строкой
+    из пяти строчных русских букв.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-slovo5.game">Игровая партия Wordle: учёт попыток, сложный режим и цвета букв.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="slovo5.game.Game">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.game.</span></span><span class="sig-name descname"><span class="pre">Game</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">secret</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">words</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hard</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_attempts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">6</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#slovo5.game.Game" title="Link to this definition">¶</a></dt>
+<dd><p>Состояние одной игровой партии Wordle.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.game.Game.secret">
+<span class="sig-name descname"><span class="pre">secret</span></span><a class="headerlink" href="#slovo5.game.Game.secret" title="Link to this definition">¶</a></dt>
+<dd><p>Загаданное слово.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.game.Game.words">
+<span class="sig-name descname"><span class="pre">words</span></span><a class="headerlink" href="#slovo5.game.Game.words" title="Link to this definition">¶</a></dt>
+<dd><p>Множество допустимых слов словаря.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.game.Game.hard">
+<span class="sig-name descname"><span class="pre">hard</span></span><a class="headerlink" href="#slovo5.game.Game.hard" title="Link to this definition">¶</a></dt>
+<dd><p>Включён ли сложный режим.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.game.Game.max_attempts">
+<span class="sig-name descname"><span class="pre">max_attempts</span></span><a class="headerlink" href="#slovo5.game.Game.max_attempts" title="Link to this definition">¶</a></dt>
+<dd><p>Максимальное число попыток.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.game.Game.history">
+<span class="sig-name descname"><span class="pre">history</span></span><a class="headerlink" href="#slovo5.game.Game.history" title="Link to this definition">¶</a></dt>
+<dd><p>Список пар <code class="docutils literal notranslate"><span class="pre">(попытка,</span> <span class="pre">подсказка)</span></code> в порядке ходов.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="slovo5.game.Game.attempts_left">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">attempts_left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#slovo5.game.Game.attempts_left" title="Link to this definition">¶</a></dt>
+<dd><p>Возвращает число оставшихся попыток.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Количество неиспользованных попыток.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.game.Game.guess">
+<span class="sig-name descname"><span class="pre">guess</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">word</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#slovo5.game.Game.guess" title="Link to this definition">¶</a></dt>
+<dd><p>Принимает очередную попытку игрока и возвращает подсказку.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>word</strong> – Слово-попытка из пяти строчных русских букв.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Кортеж подсказки (<code class="docutils literal notranslate"><span class="pre">GRAY</span></code>, <code class="docutils literal notranslate"><span class="pre">YELLOW</span></code>, <code class="docutils literal notranslate"><span class="pre">GREEN</span></code>).</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#slovo5.game.GameOverError" title="slovo5.game.GameOverError"><strong>GameOverError</strong></a> – Если партия уже завершена.</p></li>
+<li><p><a class="reference internal" href="#slovo5.rules.InvalidGuessError" title="slovo5.rules.InvalidGuessError"><strong>InvalidGuessError</strong></a> – Если слово неверной длины, отсутствует
+    в словаре или нарушает правила сложного режима.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="slovo5.game.Game.is_over">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_over</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#slovo5.game.Game.is_over" title="Link to this definition">¶</a></dt>
+<dd><p>Проверяет, завершена ли партия победой или исчерпанием попыток.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True, если партия окончена, иначе False.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="slovo5.game.Game.is_won">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_won</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#slovo5.game.Game.is_won" title="Link to this definition">¶</a></dt>
+<dd><p>Проверяет, отгадано ли загаданное слово.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True, если последняя попытка полностью совпала с загадкой.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.game.Game.letter_states">
+<span class="sig-name descname"><span class="pre">letter_states</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#slovo5.game.Game.letter_states" title="Link to this definition">¶</a></dt>
+<dd><p>Возвращает лучший известный цвет для каждой проверенной буквы.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Словарь вида <code class="docutils literal notranslate"><span class="pre">{буква:</span> <span class="pre">максимальный_код_цвета}</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="slovo5.game.GameOverError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.game.</span></span><span class="sig-name descname"><span class="pre">GameOverError</span></span><a class="headerlink" href="#slovo5.game.GameOverError" title="Link to this definition">¶</a></dt>
+<dd><p>Исключение при попытке сделать ход после окончания партии.</p>
+</dd></dl>
+
+<p id="module-slovo5.stats">Хранение и расчёт статистики игрока в формате JSON.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="slovo5.stats.StatsError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.stats.</span></span><span class="sig-name descname"><span class="pre">StatsError</span></span><a class="headerlink" href="#slovo5.stats.StatsError" title="Link to this definition">¶</a></dt>
+<dd><p>Исключение при повреждении или ошибке записи файла статистики.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.stats.load_stats">
+<span class="sig-prename descclassname"><span class="pre">slovo5.stats.</span></span><span class="sig-name descname"><span class="pre">load_stats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#slovo5.stats.load_stats" title="Link to this definition">¶</a></dt>
+<dd><p>Загружает статистику игрока из JSON-файла.</p>
+<p>Если файл ещё не существует, возвращает пустую статистику.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> – Путь к JSON-файлу статистики.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Словарь статистики вида <code class="docutils literal notranslate"><span class="pre">{&quot;version&quot;:</span> <span class="pre">1,</span> <span class="pre">&quot;games&quot;:</span> <span class="pre">[...]}</span></code>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#slovo5.stats.StatsError" title="slovo5.stats.StatsError"><strong>StatsError</strong></a> – Если файл повреждён, имеет неверную структуру
+    или его нельзя прочитать.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.stats.record_game">
+<span class="sig-prename descclassname"><span class="pre">slovo5.stats.</span></span><span class="sig-name descname"><span class="pre">record_game</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stats</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secret</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">won</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attempts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hard</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">day</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">date</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.stats.record_game" title="Link to this definition">¶</a></dt>
+<dd><p>Добавляет результат сыгранной партии в статистику.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stats</strong> – Словарь статистики игрока (изменяется на месте).</p></li>
+<li><p><strong>secret</strong> – Загаданное слово партии.</p></li>
+<li><p><strong>won</strong> – True, если слово отгадано, иначе False.</p></li>
+<li><p><strong>attempts</strong> – Число сделанных попыток.</p></li>
+<li><p><strong>hard</strong> – Использовался ли сложный режим.</p></li>
+<li><p><strong>day</strong> – Дата партии; если не задана, берётся текущая дата.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#slovo5.stats.StatsError" title="slovo5.stats.StatsError"><strong>StatsError</strong></a> – Если структура словаря статистики некорректна.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.stats.save_stats">
+<span class="sig-prename descclassname"><span class="pre">slovo5.stats.</span></span><span class="sig-name descname"><span class="pre">save_stats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stats</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.stats.save_stats" title="Link to this definition">¶</a></dt>
+<dd><p>Сохраняет статистику игрока в JSON-файл.</p>
+<p>При необходимости создаёт родительские папки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stats</strong> – Словарь статистики игрока.</p></li>
+<li><p><strong>path</strong> – Путь для сохранения JSON-файла.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#slovo5.stats.StatsError" title="slovo5.stats.StatsError"><strong>StatsError</strong></a> – Если данные некорректны или файл нельзя записать.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.stats.summarize">
+<span class="sig-prename descclassname"><span class="pre">slovo5.stats.</span></span><span class="sig-name descname"><span class="pre">summarize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stats</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#slovo5.stats.summarize" title="Link to this definition">¶</a></dt>
+<dd><p>Вычисляет итоговые показатели по списку сыгранных партий.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>stats</strong> – Словарь статистики игрока.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Словарь с ключами <code class="docutils literal notranslate"><span class="pre">played</span></code> (сыграно), <code class="docutils literal notranslate"><span class="pre">wins</span></code> (побед),
+<code class="docutils literal notranslate"><span class="pre">win_rate</span></code> (доля побед от 0.0 до 1.0), <code class="docutils literal notranslate"><span class="pre">current_streak</span></code>
+(текущая серия побед), <code class="docutils literal notranslate"><span class="pre">max_streak</span></code> (лучшая серия побед)
+и <code class="docutils literal notranslate"><span class="pre">distribution</span></code> (распределение попыток, <code class="docutils literal notranslate"><span class="pre">&quot;X&quot;</span></code> — поражения).</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#slovo5.stats.StatsError" title="slovo5.stats.StatsError"><strong>StatsError</strong></a> – Если структура статистики повреждена.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-slovo5.solver">Модуль бота-решателя: фильтрация кандидатов и стратегии выбора слова.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="slovo5.solver.NoCandidatesError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.solver.</span></span><span class="sig-name descname"><span class="pre">NoCandidatesError</span></span><a class="headerlink" href="#slovo5.solver.NoCandidatesError" title="Link to this definition">¶</a></dt>
+<dd><p>Исключение, когда после фильтрации не осталось подходящих слов.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="slovo5.solver.Solver">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.solver.</span></span><span class="sig-name descname"><span class="pre">Solver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">words</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strategy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'smart'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#slovo5.solver.Solver" title="Link to this definition">¶</a></dt>
+<dd><p>Бот для отгадывания слова и подсказок игроку.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.solver.Solver.candidates">
+<span class="sig-name descname"><span class="pre">candidates</span></span><a class="headerlink" href="#slovo5.solver.Solver.candidates" title="Link to this definition">¶</a></dt>
+<dd><p>Текущий список подходящих слов.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.solver.Solver.strategy">
+<span class="sig-name descname"><span class="pre">strategy</span></span><a class="headerlink" href="#slovo5.solver.Solver.strategy" title="Link to this definition">¶</a></dt>
+<dd><p>Выбранная стратегия (‘random’, ‘freq’ или ‘smart’).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.solver.Solver.suggest">
+<span class="sig-name descname"><span class="pre">suggest</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#slovo5.solver.Solver.suggest" title="Link to this definition">¶</a></dt>
+<dd><p>Предлагает следующее слово по выбранной стратегии.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Рекомендуемое слово из списка текущих кандидатов.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#slovo5.solver.NoCandidatesError" title="slovo5.solver.NoCandidatesError"><strong>NoCandidatesError</strong></a> – Если не осталось ни одного кандидата.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.solver.Solver.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">guess</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pattern</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.solver.Solver.update" title="Link to this definition">¶</a></dt>
+<dd><p>Обновляет список кандидатов по результату попытки.</p>
+<p>Если после фильтрации список оказывается пустым, исходный список
+кандидатов не меняется, чтобы в режиме помощника можно было
+повторно ввести корректную подсказку.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>guess</strong> – Сделанная попытка (слово из 5 букв).</p></li>
+<li><p><strong>pattern</strong> – Полученная подсказка (кортеж из 0, 1, 2).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#slovo5.solver.NoCandidatesError" title="slovo5.solver.NoCandidatesError"><strong>NoCandidatesError</strong></a> – Если подсказка противоречит всем кандидатам.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="slovo5.solver.UnknownStrategyError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.solver.</span></span><span class="sig-name descname"><span class="pre">UnknownStrategyError</span></span><a class="headerlink" href="#slovo5.solver.UnknownStrategyError" title="Link to this definition">¶</a></dt>
+<dd><p>Исключение при передаче неизвестного названия стратегии.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.solver.expected_remaining">
+<span class="sig-prename descclassname"><span class="pre">slovo5.solver.</span></span><span class="sig-name descname"><span class="pre">expected_remaining</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">guess</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">candidates</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#slovo5.solver.expected_remaining" title="Link to this definition">¶</a></dt>
+<dd><p>Считает математическое ожидание числа оставшихся кандидатов после хода.</p>
+<p>Кандидаты группируются по подсказке, которую дала бы попытка guess.
+Ожидаемое число оставшихся слов вычисляется по формуле: сумма(n_i^2) / C.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>guess</strong> – Проверяемое слово-попытка.</p></li>
+<li><p><strong>candidates</strong> – Список текущих слов-кандидатов.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Среднее ожидаемое количество оставшихся кандидатов.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#slovo5.solver.NoCandidatesError" title="slovo5.solver.NoCandidatesError"><strong>NoCandidatesError</strong></a> – Если список кандидатов пуст.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.solver.filter_candidates">
+<span class="sig-prename descclassname"><span class="pre">slovo5.solver.</span></span><span class="sig-name descname"><span class="pre">filter_candidates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">candidates</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">guess</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pattern</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#slovo5.solver.filter_candidates" title="Link to this definition">¶</a></dt>
+<dd><p>Отсеивает слова, которые не дают указанную подсказку для попытки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>candidates</strong> – Текущий список слов-кандидатов.</p></li>
+<li><p><strong>guess</strong> – Проверенное слово-попытка.</p></li>
+<li><p><strong>pattern</strong> – Полученная подсказка (кортеж из 0, 1, 2).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Новый список слов из candidates, совместимых с подсказкой.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.solver.frequency_score">
+<span class="sig-prename descclassname"><span class="pre">slovo5.solver.</span></span><span class="sig-name descname"><span class="pre">frequency_score</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">word</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">freq</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#slovo5.solver.frequency_score" title="Link to this definition">¶</a></dt>
+<dd><p>Вычисляет оценку слова как сумму частот его уникальных букв.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>word</strong> – Оцениваемое слово.</p></li>
+<li><p><strong>freq</strong> – Словарь или Counter с частотами букв.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Целое число — суммарная частота уникальных букв слова.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.solver.letter_frequencies">
+<span class="sig-prename descclassname"><span class="pre">slovo5.solver.</span></span><span class="sig-name descname"><span class="pre">letter_frequencies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">candidates</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Counter</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#slovo5.solver.letter_frequencies" title="Link to this definition">¶</a></dt>
+<dd><p>Считает, в скольких словах-кандидатах встречается каждая буква.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>candidates</strong> – Список слов-кандидатов.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Счётчик Counter, где ключ — буква, а значение — число слов с ней.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-slovo5.benchmark">Модуль бенчмарка: сравнение стратегий бота и экспорт отчёта в CSV.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="slovo5.benchmark.BenchmarkError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.benchmark.</span></span><span class="sig-name descname"><span class="pre">BenchmarkError</span></span><a class="headerlink" href="#slovo5.benchmark.BenchmarkError" title="Link to this definition">¶</a></dt>
+<dd><p>Исключение при некорректных параметрах запуска бенчмарка.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="slovo5.benchmark.ReportError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.benchmark.</span></span><span class="sig-name descname"><span class="pre">ReportError</span></span><a class="headerlink" href="#slovo5.benchmark.ReportError" title="Link to this definition">¶</a></dt>
+<dd><p>Исключение при ошибке сохранения отчёта или построения графика.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.benchmark.export_csv">
+<span class="sig-prename descclassname"><span class="pre">slovo5.benchmark.</span></span><span class="sig-name descname"><span class="pre">export_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.benchmark.export_csv" title="Link to this definition">¶</a></dt>
+<dd><p>Сохраняет результаты бенчмарка в CSV-файл с разделителем ‘;’.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rows</strong> – Список словарей с результатами бенчмарка.</p></li>
+<li><p><strong>path</strong> – Путь к создаваемому CSV-файлу.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#slovo5.benchmark.ReportError" title="slovo5.benchmark.ReportError"><strong>ReportError</strong></a> – Если не удалось записать файл.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.benchmark.format_table">
+<span class="sig-prename descclassname"><span class="pre">slovo5.benchmark.</span></span><span class="sig-name descname"><span class="pre">format_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#slovo5.benchmark.format_table" title="Link to this definition">¶</a></dt>
+<dd><p>Форматирует результаты бенчмарка в виде текстовой таблицы.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rows</strong> – Список словарей с результатами из run_benchmark.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строка с таблицей результатов для вывода в консоль.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.benchmark.play_bot">
+<span class="sig-prename descclassname"><span class="pre">slovo5.benchmark.</span></span><span class="sig-name descname"><span class="pre">play_bot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">secret</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">words</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strategy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#slovo5.benchmark.play_bot" title="Link to this definition">¶</a></dt>
+<dd><p>Проводит одну партию бота против известного загаданного слова.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>secret</strong> – Загаданное слово из 5 букв.</p></li>
+<li><p><strong>words</strong> – Список слов словаря.</p></li>
+<li><p><strong>strategy</strong> – Стратегия выбора слов (‘random’, ‘freq’, ‘smart’).</p></li>
+<li><p><strong>seed</strong> – Зерно генератора случайных чисел.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Список сделанных ботом ходов (слов) до отгадывания включительно.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#slovo5.solver.NoCandidatesError" title="slovo5.solver.NoCandidatesError"><strong>NoCandidatesError</strong></a> – Если загаданного слова нет в словаре бота.</p></li>
+<li><p><a class="reference internal" href="#slovo5.solver.UnknownStrategyError" title="slovo5.solver.UnknownStrategyError"><strong>UnknownStrategyError</strong></a> – Если передана неизвестная стратегия.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.benchmark.run_benchmark">
+<span class="sig-prename descclassname"><span class="pre">slovo5.benchmark.</span></span><span class="sig-name descname"><span class="pre">run_benchmark</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">words</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strategies</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">games</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#slovo5.benchmark.run_benchmark" title="Link to this definition">¶</a></dt>
+<dd><p>Запускает серию игр для сравнения стратегий на одних и тех же словах.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>words</strong> – Словарь доступных слов.</p></li>
+<li><p><strong>strategies</strong> – Список названий стратегий для сравнения.</p></li>
+<li><p><strong>games</strong> – Количество партий для каждой стратегии.</p></li>
+<li><p><strong>seed</strong> – Зерно генератора случайных чисел для выборки слов.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Список словарей с метриками и распределением попыток каждой стратегии.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#slovo5.benchmark.BenchmarkError" title="slovo5.benchmark.BenchmarkError"><strong>BenchmarkError</strong></a> – Если параметры бенчмарка некорректны.</p></li>
+<li><p><a class="reference internal" href="#slovo5.solver.UnknownStrategyError" title="slovo5.solver.UnknownStrategyError"><strong>UnknownStrategyError</strong></a> – Если среди стратегий есть неизвестная.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-slovo5.charts">Модуль построения графиков распределения попыток на matplotlib.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.charts.plot_attempts">
+<span class="sig-prename descclassname"><span class="pre">slovo5.charts.</span></span><span class="sig-name descname"><span class="pre">plot_attempts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">distributions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.charts.plot_attempts" title="Link to this definition">¶</a></dt>
+<dd><p>Строит столбчатую диаграмму распределения попыток и сохраняет в PNG.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>distributions</strong> – Словарь распределений попыток по стратегиям или играм.</p></li>
+<li><p><strong>output</strong> – Путь для сохранения итогового PNG-файла.</p></li>
+<li><p><strong>title</strong> – Заголовок диаграммы.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#slovo5.benchmark.ReportError" title="slovo5.benchmark.ReportError"><strong>ReportError</strong></a> – Если входные данные пусты или файл нельзя записать.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-slovo5.console">Интерфейс «Слово5» в терминале на Textual.</p>
+<p>Три режима — три приложения: <code class="docutils literal notranslate"><span class="pre">PlayApp</span></code> (партия человека),
+<code class="docutils literal notranslate"><span class="pre">AssistApp</span></code> (бот подсказывает слово для игры в другом приложении)
+и <code class="docutils literal notranslate"><span class="pre">WatchApp</span></code> (бот отгадывает слово сам). Функции <code class="docutils literal notranslate"><span class="pre">run_play</span></code>,
+<code class="docutils literal notranslate"><span class="pre">run_assist</span></code> и <code class="docutils literal notranslate"><span class="pre">run_watch</span></code> запускают их из командной строки.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="slovo5.console.AssistApp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">AssistApp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">solver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#slovo5.solver.Solver" title="slovo5.solver.Solver"><span class="pre">Solver</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#slovo5.console.AssistApp" title="Link to this definition">¶</a></dt>
+<dd><p>Помощник: бот советует слова для игры в другом приложении.</p>
+<p>Игрок вводит слово, которое отправил в своей игре, и подсказку
+цифрами: 2 — зелёный, 1 — жёлтый, 0 — серый.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.AssistApp.solver">
+<span class="sig-name descname"><span class="pre">solver</span></span><a class="headerlink" href="#slovo5.console.AssistApp.solver" title="Link to this definition">¶</a></dt>
+<dd><p>Бот из модуля solver.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.AssistApp.attempts">
+<span class="sig-name descname"><span class="pre">attempts</span></span><a class="headerlink" href="#slovo5.console.AssistApp.attempts" title="Link to this definition">¶</a></dt>
+<dd><p>Сколько попыток уже введено.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.AssistApp.finished">
+<span class="sig-name descname"><span class="pre">finished</span></span><a class="headerlink" href="#slovo5.console.AssistApp.finished" title="Link to this definition">¶</a></dt>
+<dd><p>Закончена ли работа помощника.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.AssistApp.SUB_TITLE">
+<span class="sig-name descname"><span class="pre">SUB_TITLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Помощник'</span></span><a class="headerlink" href="#slovo5.console.AssistApp.SUB_TITLE" title="Link to this definition">¶</a></dt>
+<dd><p>A class variable to set the default sub-title for the application.</p>
+<p>To update the sub-title while the app is running, you can set the [sub_title][textual.app.App.sub_title] attribute.
+See also [the <cite>Screen.SUB_TITLE</cite> attribute][textual.screen.Screen.SUB_TITLE].</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.AssistApp.advise">
+<span class="sig-name descname"><span class="pre">advise</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.AssistApp.advise" title="Link to this definition">¶</a></dt>
+<dd><p>Показывает совет бота и подставляет его в поле «слово».</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.AssistApp.compose">
+<span class="sig-name descname"><span class="pre">compose</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">Widget</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#slovo5.console.AssistApp.compose" title="Link to this definition">¶</a></dt>
+<dd><p>Строит экран: совет, поле и поля ввода.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Yields<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Виджеты экрана.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.AssistApp.finish">
+<span class="sig-name descname"><span class="pre">finish</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.AssistApp.finish" title="Link to this definition">¶</a></dt>
+<dd><p>Заканчивает работу помощника и блокирует поля ввода.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> – Итоговое сообщение.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.AssistApp.on_input_submitted">
+<span class="sig-name descname"><span class="pre">on_input_submitted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Submitted</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.AssistApp.on_input_submitted" title="Link to this definition">¶</a></dt>
+<dd><p>Переходит от слова к подсказке или отправляет попытку.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> – Событие нажатия Enter в поле ввода.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.AssistApp.on_mount">
+<span class="sig-name descname"><span class="pre">on_mount</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.AssistApp.on_mount" title="Link to this definition">¶</a></dt>
+<dd><p>Показывает первый совет бота.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.AssistApp.submit">
+<span class="sig-name descname"><span class="pre">submit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.AssistApp.submit" title="Link to this definition">¶</a></dt>
+<dd><p>Сообщает боту слово с подсказкой и показывает новый совет.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="slovo5.console.Board">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">Board</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#slovo5.console.Board" title="Link to this definition">¶</a></dt>
+<dd><p>Игровое поле: строки по пять клеток, при нужде добавляются новые.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.Board.rows">
+<span class="sig-name descname"><span class="pre">rows</span></span><a class="headerlink" href="#slovo5.console.Board.rows" title="Link to this definition">¶</a></dt>
+<dd><p>Сколько строк видно сразу.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.Board.use_color">
+<span class="sig-name descname"><span class="pre">use_color</span></span><a class="headerlink" href="#slovo5.console.Board.use_color" title="Link to this definition">¶</a></dt>
+<dd><p>Показываются ли цвета.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.Board.grid">
+<span class="sig-name descname"><span class="pre">grid</span></span><a class="headerlink" href="#slovo5.console.Board.grid" title="Link to this definition">¶</a></dt>
+<dd><p>Клетки поля по строкам.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.Board.can_focus">
+<span class="sig-name descname"><span class="pre">can_focus</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#slovo5.console.Board.can_focus" title="Link to this definition">¶</a></dt>
+<dd><p>Widget may receive focus.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.Board.can_focus_children">
+<span class="sig-name descname"><span class="pre">can_focus_children</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#slovo5.console.Board.can_focus_children" title="Link to this definition">¶</a></dt>
+<dd><p>Widget’s children may receive focus.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.Board.compose">
+<span class="sig-name descname"><span class="pre">compose</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">Widget</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#slovo5.console.Board.compose" title="Link to this definition">¶</a></dt>
+<dd><p>Создаёт начальные строки поля.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Yields<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Строки клеток.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.Board.show_word">
+<span class="sig-name descname"><span class="pre">show_word</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">word</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pattern</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.Board.show_word" title="Link to this definition">¶</a></dt>
+<dd><p>Показывает слово в строке поля.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>row</strong> – Номер строки, начиная с 0.</p></li>
+<li><p><strong>word</strong> – Слово или его начало, не длиннее пяти букв.</p></li>
+<li><p><strong>pattern</strong> – Подсказка к слову или None, пока слово набирается.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#slovo5.console.DisplayError" title="slovo5.console.DisplayError"><strong>DisplayError</strong></a> – Если слово длиннее строки или подсказка
+    не совпадает со словом по длине.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="slovo5.console.DisplayError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">DisplayError</span></span><a class="headerlink" href="#slovo5.console.DisplayError" title="Link to this definition">¶</a></dt>
+<dd><p>Ошибка вывода: неизвестный цвет буквы или подсказка не той длины.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="slovo5.console.KeyButton">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">KeyButton</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Content</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Text</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'default'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'primary'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'success'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'warning'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'error'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">classes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">disabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tooltip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ConsoleRenderable</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">RichCast</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compact</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#slovo5.console.KeyButton" title="Link to this definition">¶</a></dt>
+<dd><p>Клавиша экранной клавиатуры.</p>
+<p>Клавиша не принимает фокус, иначе Enter нажимал бы её вместо
+отправки слова.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.KeyButton.can_focus">
+<span class="sig-name descname"><span class="pre">can_focus</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#slovo5.console.KeyButton.can_focus" title="Link to this definition">¶</a></dt>
+<dd><p>Widget may receive focus.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.KeyButton.can_focus_children">
+<span class="sig-name descname"><span class="pre">can_focus_children</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#slovo5.console.KeyButton.can_focus_children" title="Link to this definition">¶</a></dt>
+<dd><p>Widget’s children may receive focus.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="slovo5.console.Keyboard">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">Keyboard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">use_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#slovo5.console.Keyboard" title="Link to this definition">¶</a></dt>
+<dd><p>Экранная клавиатура ЙЦУКЕН с лучшими известными цветами букв.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.Keyboard.use_color">
+<span class="sig-name descname"><span class="pre">use_color</span></span><a class="headerlink" href="#slovo5.console.Keyboard.use_color" title="Link to this definition">¶</a></dt>
+<dd><p>Показываются ли цвета.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.Keyboard.can_focus">
+<span class="sig-name descname"><span class="pre">can_focus</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#slovo5.console.Keyboard.can_focus" title="Link to this definition">¶</a></dt>
+<dd><p>Widget may receive focus.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.Keyboard.can_focus_children">
+<span class="sig-name descname"><span class="pre">can_focus_children</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#slovo5.console.Keyboard.can_focus_children" title="Link to this definition">¶</a></dt>
+<dd><p>Widget’s children may receive focus.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.Keyboard.compose">
+<span class="sig-name descname"><span class="pre">compose</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">Widget</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#slovo5.console.Keyboard.compose" title="Link to this definition">¶</a></dt>
+<dd><p>Создаёт три ряда клавиш; в нижнем ещё «Ввод» и «Стереть».</p>
+<dl class="field-list simple">
+<dt class="field-odd">Yields<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Ряды клавиш.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.Keyboard.show_states">
+<span class="sig-name descname"><span class="pre">show_states</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">states</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.Keyboard.show_states" title="Link to this definition">¶</a></dt>
+<dd><p>Красит буквенные клавиши по их лучшему известному цвету.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>states</strong> – Словарь «буква → цвет» из <code class="docutils literal notranslate"><span class="pre">Game.letter_states</span></code>.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#slovo5.console.DisplayError" title="slovo5.console.DisplayError"><strong>DisplayError</strong></a> – Если в словаре есть неизвестный цвет.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="slovo5.console.PlayApp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">PlayApp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">game</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#slovo5.game.Game" title="slovo5.game.Game"><span class="pre">Game</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#slovo5.console.PlayApp" title="Link to this definition">¶</a></dt>
+<dd><p>Партия человека: буквы набираются на клавиатуре или мышью.</p>
+<p>Приложение возвращает True при победе, False при поражении
+и None, если игрок вышел до конца партии.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.PlayApp.game">
+<span class="sig-name descname"><span class="pre">game</span></span><a class="headerlink" href="#slovo5.console.PlayApp.game" title="Link to this definition">¶</a></dt>
+<dd><p>Партия из модуля game.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.PlayApp.typed">
+<span class="sig-name descname"><span class="pre">typed</span></span><a class="headerlink" href="#slovo5.console.PlayApp.typed" title="Link to this definition">¶</a></dt>
+<dd><p>Буквы текущей, ещё не отправленной попытки.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.PlayApp.BINDINGS">
+<span class="sig-name descname"><span class="pre">BINDINGS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[Binding(key='escape',</span> <span class="pre">action='quit',</span> <span class="pre">description='Выход',</span> <span class="pre">show=True,</span> <span class="pre">key_display=None,</span> <span class="pre">priority=False,</span> <span class="pre">tooltip='',</span> <span class="pre">id=None,</span> <span class="pre">system=False,</span> <span class="pre">group=None),</span> <span class="pre">Binding(key='enter',</span> <span class="pre">action='submit',</span> <span class="pre">description='Отправить',</span> <span class="pre">show=True,</span> <span class="pre">key_display=None,</span> <span class="pre">priority=False,</span> <span class="pre">tooltip='',</span> <span class="pre">id=None,</span> <span class="pre">system=False,</span> <span class="pre">group=None),</span> <span class="pre">Binding(key='backspace',</span> <span class="pre">action='erase',</span> <span class="pre">description='Стереть',</span> <span class="pre">show=True,</span> <span class="pre">key_display=None,</span> <span class="pre">priority=False,</span> <span class="pre">tooltip='',</span> <span class="pre">id=None,</span> <span class="pre">system=False,</span> <span class="pre">group=None)]</span></span><a class="headerlink" href="#slovo5.console.PlayApp.BINDINGS" title="Link to this definition">¶</a></dt>
+<dd><p>The default key bindings.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.PlayApp.action_erase">
+<span class="sig-name descname"><span class="pre">action_erase</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.PlayApp.action_erase" title="Link to this definition">¶</a></dt>
+<dd><p>Стирает последнюю набранную букву.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.PlayApp.action_submit">
+<span class="sig-name descname"><span class="pre">action_submit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.PlayApp.action_submit" title="Link to this definition">¶</a></dt>
+<dd><p>Отправляет попытку, а после конца партии закрывает игру.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.PlayApp.compose">
+<span class="sig-name descname"><span class="pre">compose</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">Widget</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#slovo5.console.PlayApp.compose" title="Link to this definition">¶</a></dt>
+<dd><p>Строит экран: поле, строку сообщений и клавиатуру.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Yields<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Виджеты экрана.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.PlayApp.on_button_pressed">
+<span class="sig-name descname"><span class="pre">on_button_pressed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Pressed</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.PlayApp.on_button_pressed" title="Link to this definition">¶</a></dt>
+<dd><p>Обрабатывает щелчок по экранной клавиатуре.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> – Событие нажатия кнопки.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.PlayApp.on_key">
+<span class="sig-name descname"><span class="pre">on_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Key</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.PlayApp.on_key" title="Link to this definition">¶</a></dt>
+<dd><p>Добавляет к попытке букву с нажатой клавиши.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> – Событие нажатия клавиши.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.PlayApp.type_letter">
+<span class="sig-name descname"><span class="pre">type_letter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">letter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.PlayApp.type_letter" title="Link to this definition">¶</a></dt>
+<dd><p>Добавляет букву к текущей попытке, если в строке есть место.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>letter</strong> – Строчная русская буква.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="slovo5.console.SlovoApp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">SlovoApp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">driver_class</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><span class="pre">Driver</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">css_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PurePath</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PurePath</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">watch_css</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ansi_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#slovo5.console.SlovoApp" title="Link to this definition">¶</a></dt>
+<dd><p>Общая основа режимов: оформление, заголовок и строка сообщений.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.SlovoApp.BINDINGS">
+<span class="sig-name descname"><span class="pre">BINDINGS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[Binding(key='escape',</span> <span class="pre">action='quit',</span> <span class="pre">description='Выход',</span> <span class="pre">show=True,</span> <span class="pre">key_display=None,</span> <span class="pre">priority=False,</span> <span class="pre">tooltip='',</span> <span class="pre">id=None,</span> <span class="pre">system=False,</span> <span class="pre">group=None)]</span></span><a class="headerlink" href="#slovo5.console.SlovoApp.BINDINGS" title="Link to this definition">¶</a></dt>
+<dd><p>The default key bindings.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.SlovoApp.CSS">
+<span class="sig-name descname"><span class="pre">CSS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'\n</span>&#160;&#160;&#160; <span class="pre">#main</span> <span class="pre">{</span> <span class="pre">padding:</span> <span class="pre">1</span> <span class="pre">2;</span> <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">Board,</span> <span class="pre">Keyboard</span> <span class="pre">{</span> <span class="pre">width:</span> <span class="pre">100%;</span> <span class="pre">height:</span> <span class="pre">auto;</span> <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">.board-row,</span> <span class="pre">.keyboard-row,</span> <span class="pre">#inputs</span> <span class="pre">{\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">width:</span> <span class="pre">100%;\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">height:</span> <span class="pre">auto;\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">align-horizontal:</span> <span class="pre">center;\n</span>&#160;&#160;&#160; <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">Tile</span> <span class="pre">{\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">width:</span> <span class="pre">7;\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">height:</span> <span class="pre">3;\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">margin-right:</span> <span class="pre">1;\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">content-align:</span> <span class="pre">center</span> <span class="pre">middle;\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">text-style:</span> <span class="pre">bold;\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">border:</span> <span class="pre">tall</span> <span class="pre">$panel-lighten-2;\n</span>&#160;&#160;&#160; <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">Tile.typed</span> <span class="pre">{</span> <span class="pre">border:</span> <span class="pre">tall</span> <span class="pre">$accent;</span> <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">Tile.green</span> <span class="pre">{</span> <span class="pre">background:</span> <span class="pre">#538d4e;</span> <span class="pre">border:</span> <span class="pre">tall</span> <span class="pre">#538d4e;</span> <span class="pre">color:</span> <span class="pre">white;</span> <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">Tile.yellow</span> <span class="pre">{</span> <span class="pre">background:</span> <span class="pre">#b59f3b;</span> <span class="pre">border:</span> <span class="pre">tall</span> <span class="pre">#b59f3b;</span> <span class="pre">color:</span> <span class="pre">white;</span> <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">Tile.gray</span> <span class="pre">{</span> <span class="pre">background:</span> <span class="pre">#3a3a3c;</span> <span class="pre">border:</span> <span class="pre">tall</span> <span class="pre">#3a3a3c;</span> <span class="pre">color:</span> <span class="pre">white;</span> <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">.keyboard-row</span> <span class="pre">{</span> <span class="pre">margin-top:</span> <span class="pre">1;</span> <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">KeyButton</span> <span class="pre">{</span> <span class="pre">width:</span> <span class="pre">5;</span> <span class="pre">min-width:</span> <span class="pre">5;</span> <span class="pre">margin-right:</span> <span class="pre">1;</span> <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">KeyButton.wide</span> <span class="pre">{</span> <span class="pre">width:</span> <span class="pre">9;</span> <span class="pre">min-width:</span> <span class="pre">9;</span> <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">KeyButton.green</span> <span class="pre">{</span> <span class="pre">background:</span> <span class="pre">#538d4e;</span> <span class="pre">color:</span> <span class="pre">white;</span> <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">KeyButton.yellow</span> <span class="pre">{</span> <span class="pre">background:</span> <span class="pre">#b59f3b;</span> <span class="pre">color:</span> <span class="pre">white;</span> <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">KeyButton.gray</span> <span class="pre">{</span> <span class="pre">background:</span> <span class="pre">#3a3a3c;</span> <span class="pre">color:</span> <span class="pre">$text-muted;</span> <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">#message,</span> <span class="pre">#advice</span> <span class="pre">{\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">width:</span> <span class="pre">100%;\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">text-align:</span> <span class="pre">center;\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">margin:</span> <span class="pre">1</span> <span class="pre">0;\n</span>&#160;&#160;&#160; <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">#message.error</span> <span class="pre">{</span> <span class="pre">color:</span> <span class="pre">$error;</span> <span class="pre">text-style:</span> <span class="pre">bold;</span> <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">#advice</span> <span class="pre">{</span> <span class="pre">text-style:</span> <span class="pre">bold;</span> <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">#inputs</span> <span class="pre">Input</span> <span class="pre">{</span> <span class="pre">width:</span> <span class="pre">30;</span> <span class="pre">}\n</span>&#160;&#160;&#160; <span class="pre">'</span></span><a class="headerlink" href="#slovo5.console.SlovoApp.CSS" title="Link to this definition">¶</a></dt>
+<dd><p>Inline CSS, useful for quick scripts. This is loaded after CSS_PATH,
+and therefore takes priority in the event of a specificity clash.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.SlovoApp.ENABLE_COMMAND_PALETTE">
+<span class="sig-name descname"><span class="pre">ENABLE_COMMAND_PALETTE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#slovo5.console.SlovoApp.ENABLE_COMMAND_PALETTE" title="Link to this definition">¶</a></dt>
+<dd><p>Should the [command palette][textual.command.CommandPalette] be enabled for the application?</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.SlovoApp.TITLE">
+<span class="sig-name descname"><span class="pre">TITLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Слово5'</span></span><a class="headerlink" href="#slovo5.console.SlovoApp.TITLE" title="Link to this definition">¶</a></dt>
+<dd><p>A class variable to set the <em>default</em> title for the application.</p>
+<p>To update the title while the app is running, you can set the [title][textual.app.App.title] attribute.
+See also [the <cite>Screen.TITLE</cite> attribute][textual.screen.Screen.TITLE].</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.SlovoApp.say">
+<span class="sig-name descname"><span class="pre">say</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.SlovoApp.say" title="Link to this definition">¶</a></dt>
+<dd><p>Показывает сообщение под полем.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> – Текст сообщения.</p></li>
+<li><p><strong>error</strong> – Выделить ли сообщение как ошибку.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="slovo5.console.Tile">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">Tile</span></span><a class="headerlink" href="#slovo5.console.Tile" title="Link to this definition">¶</a></dt>
+<dd><p>Клетка игрового поля.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.Tile.letter">
+<span class="sig-name descname"><span class="pre">letter</span></span><a class="headerlink" href="#slovo5.console.Tile.letter" title="Link to this definition">¶</a></dt>
+<dd><p>Показанная буква или пустая строка.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.Tile.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#slovo5.console.Tile.status" title="Link to this definition">¶</a></dt>
+<dd><p>Цвет буквы или None, если буква ещё не проверена.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.Tile.can_focus">
+<span class="sig-name descname"><span class="pre">can_focus</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#slovo5.console.Tile.can_focus" title="Link to this definition">¶</a></dt>
+<dd><p>Widget may receive focus.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.Tile.can_focus_children">
+<span class="sig-name descname"><span class="pre">can_focus_children</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#slovo5.console.Tile.can_focus_children" title="Link to this definition">¶</a></dt>
+<dd><p>Widget’s children may receive focus.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.Tile.show">
+<span class="sig-name descname"><span class="pre">show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">letter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.Tile.show" title="Link to this definition">¶</a></dt>
+<dd><p>Показывает букву и красит клетку по её цвету.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>letter</strong> – Буква или пустая строка.</p></li>
+<li><p><strong>status</strong> – Цвет (GRAY, YELLOW, GREEN) или None для набираемой
+буквы.</p></li>
+<li><p><strong>use_color</strong> – Показываются ли цвета.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#slovo5.console.DisplayError" title="slovo5.console.DisplayError"><strong>DisplayError</strong></a> – Если статус неизвестен.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="slovo5.console.WatchApp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">WatchApp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">solver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#slovo5.solver.Solver" title="slovo5.solver.Solver"><span class="pre">Solver</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">secret</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.8</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#slovo5.console.WatchApp" title="Link to this definition">¶</a></dt>
+<dd><p>Наблюдение: бот отгадывает слово, ходы появляются по очереди.</p>
+<p>Приложение возвращает число ходов бота или None, если вышли раньше.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.WatchApp.solver">
+<span class="sig-name descname"><span class="pre">solver</span></span><a class="headerlink" href="#slovo5.console.WatchApp.solver" title="Link to this definition">¶</a></dt>
+<dd><p>Бот из модуля solver.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.WatchApp.secret">
+<span class="sig-name descname"><span class="pre">secret</span></span><a class="headerlink" href="#slovo5.console.WatchApp.secret" title="Link to this definition">¶</a></dt>
+<dd><p>Загаданное слово.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.WatchApp.delay">
+<span class="sig-name descname"><span class="pre">delay</span></span><a class="headerlink" href="#slovo5.console.WatchApp.delay" title="Link to this definition">¶</a></dt>
+<dd><p>Пауза между ходами в секундах.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.WatchApp.moves">
+<span class="sig-name descname"><span class="pre">moves</span></span><a class="headerlink" href="#slovo5.console.WatchApp.moves" title="Link to this definition">¶</a></dt>
+<dd><p>Сколько ходов уже сделано.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.WatchApp.finished">
+<span class="sig-name descname"><span class="pre">finished</span></span><a class="headerlink" href="#slovo5.console.WatchApp.finished" title="Link to this definition">¶</a></dt>
+<dd><p>Закончил ли бот игру.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.WatchApp.solved">
+<span class="sig-name descname"><span class="pre">solved</span></span><a class="headerlink" href="#slovo5.console.WatchApp.solved" title="Link to this definition">¶</a></dt>
+<dd><p>Отгадал ли бот слово.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.WatchApp.BINDINGS">
+<span class="sig-name descname"><span class="pre">BINDINGS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[Binding(key='escape',</span> <span class="pre">action='quit',</span> <span class="pre">description='Выход',</span> <span class="pre">show=True,</span> <span class="pre">key_display=None,</span> <span class="pre">priority=False,</span> <span class="pre">tooltip='',</span> <span class="pre">id=None,</span> <span class="pre">system=False,</span> <span class="pre">group=None),</span> <span class="pre">Binding(key='enter',</span> <span class="pre">action='close',</span> <span class="pre">description='Закрыть',</span> <span class="pre">show=True,</span> <span class="pre">key_display=None,</span> <span class="pre">priority=False,</span> <span class="pre">tooltip='',</span> <span class="pre">id=None,</span> <span class="pre">system=False,</span> <span class="pre">group=None)]</span></span><a class="headerlink" href="#slovo5.console.WatchApp.BINDINGS" title="Link to this definition">¶</a></dt>
+<dd><p>The default key bindings.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="slovo5.console.WatchApp.SUB_TITLE">
+<span class="sig-name descname"><span class="pre">SUB_TITLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Наблюдение'</span></span><a class="headerlink" href="#slovo5.console.WatchApp.SUB_TITLE" title="Link to this definition">¶</a></dt>
+<dd><p>A class variable to set the default sub-title for the application.</p>
+<p>To update the sub-title while the app is running, you can set the [sub_title][textual.app.App.sub_title] attribute.
+See also [the <cite>Screen.SUB_TITLE</cite> attribute][textual.screen.Screen.SUB_TITLE].</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.WatchApp.action_close">
+<span class="sig-name descname"><span class="pre">action_close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.WatchApp.action_close" title="Link to this definition">¶</a></dt>
+<dd><p>Закрывает наблюдение после конца игры.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.WatchApp.compose">
+<span class="sig-name descname"><span class="pre">compose</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">Widget</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#slovo5.console.WatchApp.compose" title="Link to this definition">¶</a></dt>
+<dd><p>Строит экран: поле и строку сообщений.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Yields<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Виджеты экрана.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.WatchApp.next_move">
+<span class="sig-name descname"><span class="pre">next_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.WatchApp.next_move" title="Link to this definition">¶</a></dt>
+<dd><p>Делает один ход бота и показывает его на поле.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.WatchApp.on_mount">
+<span class="sig-name descname"><span class="pre">on_mount</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.WatchApp.on_mount" title="Link to this definition">¶</a></dt>
+<dd><p>Запускает таймер ходов бота.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="slovo5.console.WatchApp.stop">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.WatchApp.stop" title="Link to this definition">¶</a></dt>
+<dd><p>Останавливает ходы бота и показывает итог.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> – Итоговое сообщение.</p></li>
+<li><p><strong>error</strong> – Выделить ли сообщение как ошибку.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.console.from_attempt">
+<span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">from_attempt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">number</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#slovo5.console.from_attempt" title="Link to this definition">¶</a></dt>
+<dd><p>Возвращает фразу «с N-й попытки» с правильным предлогом.</p>
+<p>Перед «второй» предлог меняется: «со 2-й попытки», но «с 3-й».</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>number</strong> – Номер попытки, начиная с 1.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Фраза для сообщения о победе.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.console.key_to_letter">
+<span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">key_to_letter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">character</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.key_to_letter" title="Link to this definition">¶</a></dt>
+<dd><p>Переводит нажатую клавишу в строчную русскую букву.</p>
+<p>Работает при любой раскладке: латинская клавиша заменяется русской
+буквой с той же клавиши ЙЦУКЕН, а «ё» — на «е», как в словаре.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>character</strong> – Символ нажатой клавиши или None для служебных клавиш.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Русская буква или None, если клавиша не означает букву.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.console.run_assist">
+<span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">run_assist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">solver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#slovo5.solver.Solver" title="slovo5.solver.Solver"><span class="pre">Solver</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.run_assist" title="Link to this definition">¶</a></dt>
+<dd><p>Запускает помощника в терминале.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>solver</strong> – Бот из модуля solver.</p></li>
+<li><p><strong>use_color</strong> – Показывать ли цвета.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.console.run_play">
+<span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">run_play</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">game</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#slovo5.game.Game" title="slovo5.game.Game"><span class="pre">Game</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.run_play" title="Link to this definition">¶</a></dt>
+<dd><p>Запускает партию в терминале.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>game</strong> – Партия из модуля game.</p></li>
+<li><p><strong>use_color</strong> – Показывать ли цвета.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True при победе, False при поражении, None, если игрок вышел.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.console.run_watch">
+<span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">run_watch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">solver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#slovo5.solver.Solver" title="slovo5.solver.Solver"><span class="pre">Solver</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">secret</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.run_watch" title="Link to this definition">¶</a></dt>
+<dd><p>Запускает наблюдение за ботом в терминале.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>solver</strong> – Бот из модуля solver.</p></li>
+<li><p><strong>secret</strong> – Загаданное слово.</p></li>
+<li><p><strong>use_color</strong> – Показывать ли цвета.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Число ходов бота или None, если бот не доиграл.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.console.tile_label">
+<span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">tile_label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">letter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#slovo5.console.tile_label" title="Link to this definition">¶</a></dt>
+<dd><p>Возвращает надпись для плитки поля или клавиши.</p>
+<p>В цветном режиме это заглавная буква. Без цвета статус виден
+по знакам: <code class="docutils literal notranslate"><span class="pre">[К]</span></code> — зелёный, <code class="docutils literal notranslate"><span class="pre">(К)</span></code> — жёлтый, <code class="docutils literal notranslate"><span class="pre">-К-</span></code> — серый.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>letter</strong> – Буква или пустая строка для пустой плитки.</p></li>
+<li><p><strong>status</strong> – Цвет буквы (GRAY, YELLOW, GREEN) или None, если он
+ещё неизвестен.</p></li>
+<li><p><strong>use_color</strong> – Показываются ли цвета.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Текст надписи.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#slovo5.console.DisplayError" title="slovo5.console.DisplayError"><strong>DisplayError</strong></a> – Если статус не GRAY, YELLOW или GREEN.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.console.use_color_mode">
+<span class="sig-prename descclassname"><span class="pre">slovo5.console.</span></span><span class="sig-name descname"><span class="pre">use_color_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">use_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.console.use_color_mode" title="Link to this definition">¶</a></dt>
+<dd><p>Включает режим без цвета по стандарту NO_COLOR.</p>
+<p>Textual сам переводит интерфейс в оттенки серого, если задана
+переменная окружения NO_COLOR (<a class="reference external" href="https://no-color.org">https://no-color.org</a>). Её нужно
+задать до создания приложения.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>use_color</strong> – Показывать ли цвета.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-slovo5.cli">Командная строка «Слово5»: разбор аргументов и запуск команд.</p>
+<p>Каждая подкоманда argparse связана со своей функцией <code class="docutils literal notranslate"><span class="pre">cmd_*</span></code>.
+Функция <code class="docutils literal notranslate"><span class="pre">main</span></code> перехватывает ошибки проекта, печатает понятное
+сообщение и возвращает код завершения.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.cli.build_parser">
+<span class="sig-prename descclassname"><span class="pre">slovo5.cli.</span></span><span class="sig-name descname"><span class="pre">build_parser</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ArgumentParser</span></span></span><a class="headerlink" href="#slovo5.cli.build_parser" title="Link to this definition">¶</a></dt>
+<dd><p>Создаёт разбор аргументов со всеми подкомандами.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Готовый ArgumentParser; у каждой подкоманды в <code class="docutils literal notranslate"><span class="pre">handler</span></code>
+записана функция, которая её выполняет.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.cli.choose_secret">
+<span class="sig-prename descclassname"><span class="pre">slovo5.cli.</span></span><span class="sig-name descname"><span class="pre">choose_secret</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">words</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Namespace</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#slovo5.cli.choose_secret" title="Link to this definition">¶</a></dt>
+<dd><p>Выбирает загаданное слово по аргументам –secret, –daily и –seed.</p>
+<p>Без этих аргументов слово выбирается случайно.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>words</strong> – Слова словаря.</p></li>
+<li><p><strong>args</strong> – Аргументы командной строки.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Загаданное слово.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#slovo5.exceptions.SlovoError" title="slovo5.exceptions.SlovoError"><strong>SlovoError</strong></a> – Если слова из –secret нет в словаре.</p></li>
+<li><p><a class="reference internal" href="#slovo5.dictionary.DictionaryError" title="slovo5.dictionary.DictionaryError"><strong>DictionaryError</strong></a> – Если словарь пуст.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.cli.cmd_assist">
+<span class="sig-prename descclassname"><span class="pre">slovo5.cli.</span></span><span class="sig-name descname"><span class="pre">cmd_assist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Namespace</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.cli.cmd_assist" title="Link to this definition">¶</a></dt>
+<dd><p>Запускает помощника для игры в другом приложении.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> – Аргументы командной строки (words, strategy, no_color).</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#slovo5.exceptions.SlovoError" title="slovo5.exceptions.SlovoError"><strong>SlovoError</strong></a> – Если словарь некорректен.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.cli.cmd_bench">
+<span class="sig-prename descclassname"><span class="pre">slovo5.cli.</span></span><span class="sig-name descname"><span class="pre">cmd_bench</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Namespace</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.cli.cmd_bench" title="Link to this definition">¶</a></dt>
+<dd><p>Сравнивает стратегии бота и сохраняет отчёты.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> – Аргументы командной строки (words, strategies, games, seed,
+csv, chart).</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#slovo5.exceptions.SlovoError" title="slovo5.exceptions.SlovoError"><strong>SlovoError</strong></a> – Если параметры неверны или отчёт нельзя сохранить.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.cli.cmd_play">
+<span class="sig-prename descclassname"><span class="pre">slovo5.cli.</span></span><span class="sig-name descname"><span class="pre">cmd_play</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Namespace</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.cli.cmd_play" title="Link to this definition">¶</a></dt>
+<dd><p>Проводит партию и, если указан –stats, записывает её результат.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> – Аргументы командной строки (words, secret, seed, daily,
+hard, stats, no_color).</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#slovo5.exceptions.SlovoError" title="slovo5.exceptions.SlovoError"><strong>SlovoError</strong></a> – Если словарь, загаданное слово или файл статистики
+    некорректны.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.cli.cmd_prepare">
+<span class="sig-prename descclassname"><span class="pre">slovo5.cli.</span></span><span class="sig-name descname"><span class="pre">cmd_prepare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Namespace</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.cli.cmd_prepare" title="Link to this definition">¶</a></dt>
+<dd><p>Готовит словарь: оставляет слова из пяти русских букв без повторов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> – Аргументы командной строки (raw, output).</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#slovo5.dictionary.DictionaryError" title="slovo5.dictionary.DictionaryError"><strong>DictionaryError</strong></a> – Если исходный файл нельзя прочитать, в нём нет
+    подходящих слов или результат нельзя записать.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.cli.cmd_stats">
+<span class="sig-prename descclassname"><span class="pre">slovo5.cli.</span></span><span class="sig-name descname"><span class="pre">cmd_stats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Namespace</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.cli.cmd_stats" title="Link to this definition">¶</a></dt>
+<dd><p>Показывает статистику игрока и при необходимости рисует график.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> – Аргументы командной строки (stats, chart).</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#slovo5.exceptions.SlovoError" title="slovo5.exceptions.SlovoError"><strong>SlovoError</strong></a> – Если файл статистики повреждён или график
+    нельзя построить.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.cli.cmd_watch">
+<span class="sig-prename descclassname"><span class="pre">slovo5.cli.</span></span><span class="sig-name descname"><span class="pre">cmd_watch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Namespace</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#slovo5.cli.cmd_watch" title="Link to this definition">¶</a></dt>
+<dd><p>Показывает, как бот отгадывает загаданное слово.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> – Аргументы командной строки (words, secret, seed, strategy,
+no_color).</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#slovo5.exceptions.SlovoError" title="slovo5.exceptions.SlovoError"><strong>SlovoError</strong></a> – Если словарь или загаданное слово некорректны.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.cli.format_summary">
+<span class="sig-prename descclassname"><span class="pre">slovo5.cli.</span></span><span class="sig-name descname"><span class="pre">format_summary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">summary</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#slovo5.cli.format_summary" title="Link to this definition">¶</a></dt>
+<dd><p>Оформляет статистику игрока текстом с гистограммой попыток.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>summary</strong> – Итоги из <code class="docutils literal notranslate"><span class="pre">stats.summarize</span></code>: played, wins, win_rate,
+current_streak, max_streak и distribution.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Многострочный текст для вывода в консоль.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slovo5.cli.main">
+<span class="sig-prename descclassname"><span class="pre">slovo5.cli.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#slovo5.cli.main" title="Link to this definition">¶</a></dt>
+<dd><p>Разбирает аргументы и выполняет команду.</p>
+<p>Ошибки в аргументах argparse обрабатывает сам: печатает подсказку
+и завершает программу с кодом 2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>argv</strong> – Аргументы без имени программы; None — взять из sys.argv.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>0 — успех, 1 — ошибка программы,
+130 — прервано через Ctrl+C.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Код завершения</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Слово5</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Содержание:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Документация модулей</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.exceptions.SlovoError"><code class="docutils literal notranslate"><span class="pre">SlovoError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.dictionary.DictionaryError"><code class="docutils literal notranslate"><span class="pre">DictionaryError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.dictionary.daily_secret"><code class="docutils literal notranslate"><span class="pre">daily_secret()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.dictionary.is_valid_word"><code class="docutils literal notranslate"><span class="pre">is_valid_word()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.dictionary.load_words"><code class="docutils literal notranslate"><span class="pre">load_words()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.dictionary.normalize_word"><code class="docutils literal notranslate"><span class="pre">normalize_word()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.dictionary.pick_secret"><code class="docutils literal notranslate"><span class="pre">pick_secret()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.dictionary.prepare_dictionary"><code class="docutils literal notranslate"><span class="pre">prepare_dictionary()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.rules.InvalidGuessError"><code class="docutils literal notranslate"><span class="pre">InvalidGuessError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.rules.InvalidPatternError"><code class="docutils literal notranslate"><span class="pre">InvalidPatternError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.rules.is_solved"><code class="docutils literal notranslate"><span class="pre">is_solved()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.rules.parse_pattern"><code class="docutils literal notranslate"><span class="pre">parse_pattern()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.rules.pattern_to_str"><code class="docutils literal notranslate"><span class="pre">pattern_to_str()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.rules.score_guess"><code class="docutils literal notranslate"><span class="pre">score_guess()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.game.Game"><code class="docutils literal notranslate"><span class="pre">Game</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.game.GameOverError"><code class="docutils literal notranslate"><span class="pre">GameOverError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.stats.StatsError"><code class="docutils literal notranslate"><span class="pre">StatsError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.stats.load_stats"><code class="docutils literal notranslate"><span class="pre">load_stats()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.stats.record_game"><code class="docutils literal notranslate"><span class="pre">record_game()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.stats.save_stats"><code class="docutils literal notranslate"><span class="pre">save_stats()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.stats.summarize"><code class="docutils literal notranslate"><span class="pre">summarize()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.solver.NoCandidatesError"><code class="docutils literal notranslate"><span class="pre">NoCandidatesError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.solver.Solver"><code class="docutils literal notranslate"><span class="pre">Solver</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.solver.UnknownStrategyError"><code class="docutils literal notranslate"><span class="pre">UnknownStrategyError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.solver.expected_remaining"><code class="docutils literal notranslate"><span class="pre">expected_remaining()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.solver.filter_candidates"><code class="docutils literal notranslate"><span class="pre">filter_candidates()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.solver.frequency_score"><code class="docutils literal notranslate"><span class="pre">frequency_score()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.solver.letter_frequencies"><code class="docutils literal notranslate"><span class="pre">letter_frequencies()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.benchmark.BenchmarkError"><code class="docutils literal notranslate"><span class="pre">BenchmarkError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.benchmark.ReportError"><code class="docutils literal notranslate"><span class="pre">ReportError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.benchmark.export_csv"><code class="docutils literal notranslate"><span class="pre">export_csv()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.benchmark.format_table"><code class="docutils literal notranslate"><span class="pre">format_table()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.benchmark.play_bot"><code class="docutils literal notranslate"><span class="pre">play_bot()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.benchmark.run_benchmark"><code class="docutils literal notranslate"><span class="pre">run_benchmark()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.charts.plot_attempts"><code class="docutils literal notranslate"><span class="pre">plot_attempts()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.AssistApp"><code class="docutils literal notranslate"><span class="pre">AssistApp</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.Board"><code class="docutils literal notranslate"><span class="pre">Board</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.DisplayError"><code class="docutils literal notranslate"><span class="pre">DisplayError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.KeyButton"><code class="docutils literal notranslate"><span class="pre">KeyButton</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.Keyboard"><code class="docutils literal notranslate"><span class="pre">Keyboard</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.PlayApp"><code class="docutils literal notranslate"><span class="pre">PlayApp</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.SlovoApp"><code class="docutils literal notranslate"><span class="pre">SlovoApp</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.Tile"><code class="docutils literal notranslate"><span class="pre">Tile</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.WatchApp"><code class="docutils literal notranslate"><span class="pre">WatchApp</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.from_attempt"><code class="docutils literal notranslate"><span class="pre">from_attempt()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.key_to_letter"><code class="docutils literal notranslate"><span class="pre">key_to_letter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.run_assist"><code class="docutils literal notranslate"><span class="pre">run_assist()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.run_play"><code class="docutils literal notranslate"><span class="pre">run_play()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.run_watch"><code class="docutils literal notranslate"><span class="pre">run_watch()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.tile_label"><code class="docutils literal notranslate"><span class="pre">tile_label()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.console.use_color_mode"><code class="docutils literal notranslate"><span class="pre">use_color_mode()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.cli.build_parser"><code class="docutils literal notranslate"><span class="pre">build_parser()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.cli.choose_secret"><code class="docutils literal notranslate"><span class="pre">choose_secret()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.cli.cmd_assist"><code class="docutils literal notranslate"><span class="pre">cmd_assist()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.cli.cmd_bench"><code class="docutils literal notranslate"><span class="pre">cmd_bench()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.cli.cmd_play"><code class="docutils literal notranslate"><span class="pre">cmd_play()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.cli.cmd_prepare"><code class="docutils literal notranslate"><span class="pre">cmd_prepare()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.cli.cmd_stats"><code class="docutils literal notranslate"><span class="pre">cmd_stats()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.cli.cmd_watch"><code class="docutils literal notranslate"><span class="pre">cmd_watch()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.cli.format_summary"><code class="docutils literal notranslate"><span class="pre">format_summary()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slovo5.cli.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="index.html" title="previous chapter">Документация проекта «Слово5»</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/api.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
